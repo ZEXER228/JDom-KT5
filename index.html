@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Card Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <form id="cardForm" class="form">
+
+            <select id="bank" required>
+                <option value="">Выберите банк</option>
+                <option value="Сбер">Сбер</option>
+                <option value="ВТБ">ВТБ</option>
+                <option value="ТБанк">ТБанк</option>
+            </select>
+
+            <select id="system" required>
+                <option value="">Платежная система</option>
+                <option value="visa">VISA</option>
+                <option value="mastercard">MasterCard</option>
+                <option value="mir">МИР</option>
+            </select>
+
+            <input 
+                type="text" 
+                id="number" 
+                placeholder="Номер карты (16 цифр)" 
+                maxlength="16"
+                required
+            >
+
+            <input 
+                type="text" 
+                id="holder" 
+                placeholder="Имя держателя"
+                required
+            >
+
+            <div class="date-block">
+                <input 
+                    type="text" 
+                    id="month" 
+                    placeholder="MM" 
+                    maxlength="2"
+                    required
+                >
+
+                <input 
+                    type="text" 
+                    id="year" 
+                    placeholder="YY" 
+                    maxlength="2"
+                    required
+                >
+            </div>
+
+            <button type="submit">Добавить карту</button>
+        </form>
+
+
+        <div class="card-preview">
+
+            <div class="bank-logo" id="bankLogo">
+                BANK
+            </div>
+
+            <div class="card-number" id="cardNumberPreview">
+                0000 0000 0000 0000
+            </div>
+
+            <div class="card-holder-block">
+                <div>
+                    <span class="label">CARD HOLDER</span>
+                    <div id="holderPreview">YOUR NAME</div>
+                </div>
+
+                <div>
+                    <span class="label">EXPIRES</span>
+                    <div id="datePreview">00/00</div>
+                </div>
+            </div>
+
+            <div class="system-logo" id="systemLogo">
+                VISA
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Банк</th>
+                <th>Платежная система</th>
+                <th>Номер карты</th>
+                <th>Держатель</th>
+                <th>Срок</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableBody">
+
+        </tbody>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+</html>
